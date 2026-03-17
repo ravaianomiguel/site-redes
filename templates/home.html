@@ -1,12 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <title>Document</title>
+    <link rel="stylesheet" href="../public/style.css">
+    <meta charset="UTF-8">
+    <title>Conversor de Redes</title>
 </head>
+
 <body>
-  <h1>oiii :3</h1>
+
+    <h2>Conversor de Formatos de Rede</h2>
+
+    <form action="/convert" method="post" enctype="multipart/form-data">
+
+        <label>Selecione um arquivo em formato JSON:</label><br><br>
+        <input type="file" name="arquivo" accept=".JSON" required>
+
+        <br><br>
+
+        <label>Escolha o formato para converter:</label><br><br>
+        <select name="formato" required>
+            <option value="adj_list">Lista de Adjacência</option>
+            <option value="m_adj_list">Lista de Adjacência Multilinha</option>
+            <option value="edgelist">Lista de Arestas</option>
+            <option value="weighted_edgelist">Lista de Arestas com Pesos</option>
+            <option value="gexf">GEXF</option>
+            <option value="gml">GML</option>
+            <option value="graphml">GraphML</option>
+            <option value="node_link">JSON (d3.js node-link)</option>
+            <option value="d3_adj">JSON (d3.js adjacency)</option>
+            <option value="cytoscape">JSON (Cytoscape)</option>
+            <option value="graph6">Graph6</option>
+            <option value="sparse6">Sparse6</option>
+            <option value="pajek">Pajek</option>
+            <option value="ntext">Rede em Texto</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
 </body>
 </html>
