@@ -1,10 +1,10 @@
-from flask import Flask, request, redirect, flash, send_file, render_template
-from graphImport.fromJson import read_json_graph
-from graphExport.funcPicker import graph_to_file
+from flask import Flask, request, redirect, flash, send_file
+from conversor.fromJson import read_json_graph
+from conversor.funcPicker import graph_to_file
 import os
 import uuid
 
-app = Flask(__name__, template_folder="../templates", static_folder="../public")
+app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "..", "fileIO")
@@ -13,11 +13,9 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.secret_key = os.urandom(24)
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-
-@app.route("/")
-def home():
-    return render_template("home.html")
-
+@app.before_request
+def log_request():
+    print(f"Scheme: {request.scheme} | URL: {request.url} | Is Secure: {request.is_secure}")
 
 @app.route("/convert", methods=["POST"])
 def convert():

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import networkx as nx
 
-from graphImport.fromJson import _normalize_attr
+from conversor.fromJson import _normalize_attr
 
 
 def _prepare_gexf(G: nx.Graph) -> nx.Graph:                     #kinda of lazy but quick fix for the gexf label problem because of writing problems of gexf being a bitch
