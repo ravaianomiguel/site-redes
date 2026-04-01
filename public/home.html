@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <link rel="stylesheet" href="../public/style.css">
     <meta charset="UTF-8">
@@ -7,13 +8,23 @@
 </head>
 
 <body>
+    
+    <nav class="navbar">
+        <ul>
+            <li><a href="home.html">Conversor</a></li>
+            <li><a href="placeholder1.html">Placeholder</a></li>
+            <li><a href="placeholder2.html">Placeholder</a></li>
+            <li><a href="placeholder3.html">Placeholder</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+    </nav>
 
     <h2>Conversor de Formatos de Rede</h2>
 
     <form action="http://localhost:5000/convert" method="post" enctype="multipart/form-data">
 
         <label>Selecione um arquivo em formato JSON:</label><br><br>
-        <input type="file" name="arquivo" accept=".JSON" required>
+        <input type="file" id="arquivo" name="arquivo" accept=".json,application/json" required>
 
         <br><br>
 
@@ -42,4 +53,30 @@
     </form>
 
 </body>
+<script>
+    const input = document.getElementById("arquivo");
+    
+    input.addEventListener("change", function () {
+        const file = this.files[0];
+    
+        if (file) {
+            const isJson = file.name.toLowerCase().endsWith(".json") || file.type === "application/json";
+    
+            if (!isJson) {
+                alert("Apenas arquivos JSON são permitidos!");
+                this.value = ""; 
+            }
+        }
+    });
+    
+    document.querySelector("form").addEventListener("submit", function (e) {
+        const file = input.files[0];
+    
+        if (!file || !file.name.toLowerCase().endsWith(".json")) {
+            e.preventDefault();
+            alert("Você deve enviar um arquivo JSON válido!");
+        }
+    });
+    </script>
+
 </html>
