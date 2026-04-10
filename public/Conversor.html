@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor</title>
+    <link rel="stylesheet" href="../public/style.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <nav class="navbar">
+            <ul>
+                <li><a href="INÍCIO.html">INÍCIO</a></li>
+                <li><a href="PROJETOS.html">PROJETOS</a></li>
+                <li><a href="SOBRE.html">SOBRE</a></li>
+            </ul>
+        </nav>
+    
+
+    <div class="container-conversor">
+
+        <form action="http://localhost:5000/convert" method="post" enctype="multipart/form-data">
+
+            <label>Selecione um arquivo em formato JSON:</label><br><br>
+            <input type="file" id="arquivo" name="arquivo" accept=".json,application/json" required>
+
+            <br><br>
+
+            <label>Escolha o formato para converter:</label><br><br>
+            <select name="formato" required>
+                <option value="adj_list">Lista de Adjacência</option>
+                <option value="m_adj_list">Lista de Adjacência Multilinha</option>
+                <option value="edgelist">Lista de Arestas</option>
+                <option value="weighted_edgelist">Lista de Arestas com Pesos</option>
+                <option value="gexf">GEXF</option>
+                <option value="gml">GML</option>
+                <option value="graphml">GraphML</option>
+                <option value="node_link">JSON (d3.js node-link)</option>
+                <option value="d3_adj">JSON (d3.js adjacency)</option>
+                <option value="cytoscape">JSON (Cytoscape)</option>
+                <option value="graph6">Graph6</option>
+                <option value="sparse6">Sparse6</option>
+                <option value="pajek">Pajek</option>
+                <option value="ntext">Rede em Texto</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Enviar</button>
+
+        </form>
+    </div>
+</div>
+
+
+    <script>
+        const input = document.getElementById("arquivo");
+
+        input.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                const isJson = file.name.toLowerCase().endsWith(".json") || file.type === "application/json";
+
+                if (!isJson) {
+                    alert("Apenas arquivos JSON são permitidos!");
+                    this.value = "";
+                }
+            }
+        });
+
+        document.querySelector("form").addEventListener("submit", function (e) {
+            const file = input.files[0];
+
+            if (!file || !file.name.toLowerCase().endsWith(".json")) {
+                e.preventDefault();
+                alert("Você deve enviar um arquivo JSON válido!");
+            }
+        });
+    </script>
+
+</body>
+
+
+</html>
