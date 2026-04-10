@@ -5,7 +5,7 @@ import networkx as nx
 
 from conversor.fromJson import _normalize_attr
 
-
+'''
 def _prepare_gexf(G: nx.Graph) -> nx.Graph:                     #kinda of lazy but quick fix for the gexf label problem because of writing problems of gexf being a bitch
     G = G.copy()
     G = nx.relabel_nodes(G, {n: str(n) for n in G.nodes()})
@@ -29,7 +29,7 @@ def _prepare_gexf(G: nx.Graph) -> nx.Graph:                     #kinda of lazy b
             attrs[k] = _normalize_attr(attrs[k])
 
     return G
-
+'''
 
 def _write_json(data: dict, path: str) -> None:
     with open(path, "w", encoding="utf-8") as fh:
@@ -67,7 +67,7 @@ def graph_to_file(G: nx.Graph, fmt: str, graph_id: str | int, out_folder: str = 
         "edgelist":          lambda: nx.write_edgelist(G, out),
         "weighted_edgelist": lambda: nx.write_weighted_edgelist(G, out),
         "ntext":             lambda: nx.write_network_text(G, out),
-        "gexf":              lambda: nx.write_gexf(_prepare_gexf(G), out),
+        "gexf":              lambda: nx.write_gexf(G, out),
         "gml":               lambda: nx.write_gml(G, out),
         "graphml":           lambda: nx.write_graphml(G, out),
         "node_link":         lambda: _write_json(nx.node_link_data(G), out),
