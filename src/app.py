@@ -26,7 +26,6 @@ def convert():
         return redirect(request.url)
 
     job_id = uuid.uuid4().hex
-
     in_path = os.path.join(app.config['UPLOAD_FOLDER'], f"in{job_id}.json")
     file.save(in_path)
 

@@ -55,13 +55,15 @@ def _build_graph(data: dict, directed: bool = False) -> nx.Graph:   #builds a ne
             "Unrecognised JSON graph format. "
             "Expected keys: 'nodes'+'edges'/'links', 'adjacency', or bare 'edges'."
         )
-
+    mapping = {}
     for node, attrs in G.nodes(data=True):
         for k, v in list(attrs.items()):
             G.nodes[node][k] = _normalize_attr(v)
+            if k == "name": 
+                mapping[node] = _normalize_attr(v)
 
     for u, v, attrs in G.edges(data=True):
         for k in list(attrs.keys()):
             attrs[k] = _normalize_attr(attrs[k])
 
-    return G
+    return nx.relabel_nodes(G,mapping)
